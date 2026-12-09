@@ -1,0 +1,7 @@
+# Netlify deployment for the OD-12 holiday communication app.
+# Translation is keyless by design — no environment variables required.
+[build]
+  command = "npm run build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
