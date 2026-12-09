@@ -39,6 +39,36 @@ Read the [contribution guide](CONTRIBUTING.md), then start with the project clos
 
 Useful collaboration areas include Deaf and hard-of-hearing user research, neurodivergent interface design, assistive-technology testing, edge deployment, and independent security evaluation.
 
+## Holiday Conversation app (this repo)
+
+This repository also hosts the **Holiday Conversation** app — a standalone Next.js surface where you type or speak, hear messages read aloud, watch ASL fingerspelling animate letter by letter, and translate English ↔ Spanish live. Translation failures degrade gracefully: the original text stays visible, a friendly message explains what happened, and a Retry button re-runs only the translation. Fingerspelling shows letter signs — it is explicitly **not** ASL interpretation.
+
+### Run and build
+
+```bash
+npm install
+npm run dev        # local development on http://localhost:3000
+npm test           # Vitest unit suite (translation chain, fingerspelling timeline)
+npm run build      # production build (strict TypeScript, lint clean)
+```
+
+### Project structure
+
+- `app/` — root layout, page, and Tailwind theme tokens
+- `components/` — `Conversation` (state owner), `ChatList`, `MessageBubble`, `Composer`, `MicButton`, `LanguageBar`, `FingerspellView`, `TranslationNotice`
+- `lib/` — `translate.ts` (MyMemory → LibreTranslate → cache, typed failures), `speech.ts`, `recognition.ts`, `fingerspell.ts` (letter timeline), `types.ts`
+- `public/hands/` — 26 original SVG manual-alphabet handshapes (regenerate with `npm run generate:hands`)
+- `test/` — Vitest unit tests
+- `netlify.toml`, `netlify/functions/translate.ts` — Netlify deployment and the optional CORS escape-hatch proxy
+
+### Netlify deployment
+
+`netlify.toml` pins `@netlify/plugin-nextjs`; the build command is `npm run build`. No environment variables are required — translation is keyless by design. A deploy preview on a PR is the end-to-end check. If MyMemory blocks browser-origin (CORS) calls, `netlify/functions/translate.ts` is the ready-made serverless proxy; only `lib/translate.ts` would change.
+
+### Browser support
+
+Voice input (speech recognition) is only implemented by Chromium browsers (Chrome, Edge); there the mic button starts live dictation. In Safari and Firefox the composer shows a one-line notice instead of a dead button — typing, read-aloud, fingerspelling, and translation all still work everywhere.
+
 ## Evidence and status
 
 Source availability, a successful build, and production validation are separate milestones. Benchmark results apply to their documented version and test conditions. Product concepts and hardware integration targets are labeled as such.
