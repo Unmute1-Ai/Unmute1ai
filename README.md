@@ -6,6 +6,40 @@ We build accessibility-first AI for human communication, assistive experiences, 
 
 [Portfolio](https://github.com/Unmute1-Ai/Unmute1ai#readme) · [Engineering](https://github.com/Unmute1-Ai/U1Ai#readme) · [Security evidence](https://github.com/Unmute1-Ai/glass-box#readme)
 
+## Visual walkthrough
+
+The app in this repository is the **Holiday Conversation** app (see [below](#holiday-conversation-app-this-repo)). These are real screenshots of it running locally.
+
+![First screen: language bar, empty conversation with a Try a sample button, the fingerspelling strip, and the composer](docs/walkthrough/01-first-screen.png)
+
+First screen: choose From/To languages, then type, tap the mic, or try a sample.
+
+![An English message typed into the composer, ready to send](docs/walkthrough/02-compose-message.png)
+
+Type a message (Enter or Send); the mic button starts voice dictation in Chrome and Edge.
+
+![The message translated live to Spanish while the fingerspelling strip shows the handshape for Z](docs/walkthrough/03-translated-and-fingerspelled.png)
+
+The message is translated live (English to Spanish) and fingerspelled letter by letter; each message can also be read aloud.
+
+![Languages swapped to Spanish to English, with a Spanish message translated to English](docs/walkthrough/04-swap-to-spanish.png)
+
+Swap the language pair with one tap so both sides of the conversation can reply.
+
+![Translation failed: the original text stays visible with a friendly error and a Retry button](docs/walkthrough/05-translation-fallback.png)
+
+When the translation services can't be reached (blocked in the browser for this screenshot), the original stays visible with a friendly notice and Retry.
+
+![After Retry, the same message is translated to Spanish](docs/walkthrough/06-retry-translation.png)
+
+With the connection back, Retry re-runs only the translation.
+
+![Mobile layout at 390 by 844 with two Spanish messages translated to English and fingerspelling in progress](docs/walkthrough/07-mobile.png)
+
+Mobile layout (390x844): the same conversation, read-aloud, and fingerspelling controls.
+
+_Captured 2026-12-28 from a local production build (`npm ci && npm run build && npx next start -p 5280`) with headless Microsoft Edge via Playwright at 1280x800 (mobile at 390x844). Translations are live results from the keyless MyMemory service, so wording can vary between runs._
+
 ## Explore the work
 
 | Project | Focus | Repository contents |
